@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bistro Elegance | Fine Dining Experience</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8B5A2B',
+                        secondary: '#D4A76A',
+                        accent: '#5C2018',
+                        dark: '#2C2416',
+                        light: '#F5F0E6',
+                    },
+                    fontFamily: {
+                        heading: ['Playfair Display', 'serif'],
+                        body: ['Montserrat', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        .nav-active {
+            color: #D4A76A;
+            position: relative;
+        }
+        .nav-active:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #D4A76A;
+        }
+        .dish-card:hover .dish-img {
+            transform: scale(1.05);
+        }
+        .reservation-form input:focus, 
+        .reservation-form textarea:focus {
+            outline: none;
+            border-color: #D4A76A;
+            box-shadow: 0 0 0 2px rgba(212, 167, 106, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-light text-dark font-body">
+    <!-- Navigation -->
+    <header class="fixed w-full bg-white/90 backdrop-blur-sm shadow-sm z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <a href="#" class="flex items-center">
+                    <span class="text-2xl font-heading font-bold text-primary">Bistro Elegance</span>
+                </a>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-dark hover:text-secondary transition nav-active">Home</a>
+                    <a href="#about" class="text-dark hover:text-secondary transition">About</a>
+                    <a href="#menu" class="text-dark hover:text-secondary transition">Menu</a>
+                    <a href="#contact" class="text-dark hover:text-secondary transition">Contact</a>
+                </nav>
+                <div class="md:hidden">
+                    <button id="menu-toggle" class="text-primary focus:outline-none">
+                        <i data-feather="menu"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white py-4 px-6 shadow-lg">
+            <div class="flex flex-col space-y-4">
+                <a href="#home" class="text-dark hover:text-secondary transition">Home</a>
+                <a href="#about" class="text-dark hover:text-secondary transition">About</a>
+                <a href="#menu" class="text-dark hover:text-secondary transition">Menu</a>
+                <a href="#contact" class="text-dark hover:text-secondary transition">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center bg-cover bg-center" style="background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('http://static.photos/food/1200x630/42');">
+        <div class="container mx-auto px-6 text-center text-white" data-aos="fade-up">
+            <h1 class="text-5xl md:text-7xl font-heading font-bold mb-4">Bistro Elegance</h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-2xl mx-auto">Modern French cuisine with a Mediterranean twist in the heart of Paris</p>
+            <a href="#contact" class="bg-secondary hover:bg-primary text-white font-medium py-3 px-8 rounded-full transition duration-300 inline-flex items-center">
+                Reserve a Table
+                <i data-feather="arrow-right" class="ml-2"></i>
+            </a>
+        </div>
+        <div class="absolute bottom-10 left-0 right-0 flex justify-center">
+            <a href="#about" class="text-white animate-bounce">
+                <i data-feather="chevron-down" class="w-8 h-8"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0" data-aos="fade-right">
+                    <img src="http://static.photos/restaurant/1024x576/10" alt="Restaurant Interior" class="rounded-lg shadow-xl w-full">
+                </div>
+                <div class="md:w-1/2 md:pl-12" data-aos="fade-left">
+                    <h2 class="text-3xl md:text-4xl font-heading font-bold mb-6 text-primary">Our Story</h2>
+                    <p class="text-lg mb-6">Founded in 2010, Bistro Elegance brings together the finest ingredients and culinary expertise to create unforgettable dining experiences. Our chef, Jean-Luc Martin, combines traditional French techniques with Mediterranean influences.</p>
+                    <p class="text-lg mb-8">We source our ingredients from local farmers and producers who share our commitment to quality and sustainability. Every dish tells a story of passion, tradition, and innovation.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <div class="flex items-center">
+                            <i data-feather="award" class="text-secondary mr-2"></i>
+                            <span>Michelin Star 2022</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i data-feather="clock" class="text-secondary mr-2"></i>
+                            <span>Open Tue-Sun: 6PM-11PM</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i data-feather="map-pin" class="text-secondary mr-2"></i>
+                            <span>15 Rue de Rivoli, Paris</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-20 bg-light">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold mb-4 text-primary">Featured Dishes</h2>
+                <p class="text-lg max-w-2xl mx-auto">Our seasonal menu changes regularly to showcase the freshest ingredients available</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Dish 1 -->
+                <div class="dish-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300 hover:shadow-xl" data-aos="fade-up" data-aos-delay="100">
+                    <div class="overflow-hidden">
+                        <img src="http://static.photos/food/640x360/1" alt="Duck Confit" class="dish-img w-full h-64 object-cover transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-heading font-medium">Duck Confit</h3>
+                            <span class="text-secondary font-medium">€32</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Slow-cooked duck leg with crispy skin, served with truffle mashed potatoes and seasonal vegetables.</p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i data-feather="clock" class="mr-1 w-4 h-4"></i>
+                            <span>Prep time: 25 min</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Dish 2 -->
+                <div class="dish-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300 hover:shadow-xl" data-aos="fade-up" data-aos-delay="200">
+                    <div class="overflow-hidden">
+                        <img src="http://static.photos/food/640x360/2" alt="Bouillabaisse" class="dish-img w-full h-64 object-cover transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-heading font-medium">Bouillabaisse</h3>
+                            <span class="text-secondary font-medium">€38</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Traditional Provençal fish stew with saffron, served with rouille and crusty bread.</p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i data-feather="clock" class="mr-1 w-4 h-4"></i>
+                            <span>Prep time: 35 min</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Dish 3 -->
+                <div class="dish-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300 hover:shadow-xl" data-aos="fade-up" data-aos-delay="300">
+                    <div class="overflow-hidden">
+                        <img src="http://static.photos/food/640x360/3" alt="Ratatouille" class="dish-img w-full h-64 object-cover transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-heading font-medium">Ratatouille</h3>
+                            <span class="text-secondary font-medium">€26</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Classic vegetable stew with eggplant, zucchini, bell peppers, and tomatoes, served with polenta.</p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i data-feather="clock" class="mr-1 w-4 h-4"></i>
+                            <span>Prep time: 20 min</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-12" data-aos="fade-up">
+                <a href="#" class="inline-block border-2 border-primary text-primary hover:bg-primary hover:text-white font-medium py-3 px-8 rounded-full transition duration-300">
+                    View Full Menu
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-dark text-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold mb-4 text-secondary">Make a Reservation</h2>
+                <p class="text-lg max-w-2xl mx-auto">Book your table online or call us at +33 1 23 45 67 89</p>
+            </div>
+            <div class="flex flex-col lg:flex-row gap-12">
+                <div class="lg:w-1/2" data-aos="fade-right">
+                    <form class="reservation-form space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block mb-2">Full Name</label>
+                                <input type="text" id="name" class="w-full px-4 py-3 bg-dark border border-gray-600 rounded focus:border-secondary transition" required>
+                            </div>
+                            <div>
+                                <label for="email" class="block mb-2">Email</label>
+                                <input type="email" id="email" class="w-full px-4 py-3 bg-dark border border-gray-600 rounded focus:border-secondary transition" required>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="phone" class="block mb-2">Phone</label>
+                                <input type="tel" id="phone" class="w-full px-4 py-3 bg-dark border border-gray-600 rounded focus:border-secondary transition" required>
+                            </div>
+                            <div>
+                                <label for="guests" class="block mb-2">Number of Guests</label>
+                                <select id="guests" class="w-full px-4 py-3 bg-dark border border-gray-600 rounded focus:border-secondary transition">
+                                    <option value="1">1 person</option>
+                                    <option value="2">2 people</option>
+                                    <option value="3">3 people</option>
+                                    <option value="4">4 people</option>
+                                    <option value="5">5 people</option>
+                                    <option value="6">6+ people</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="date" class="block mb-2">Date</label>
+                                <input type="date" id="date" class="w-full px-4 py-3 bg-dark border border-gray-600 rounded focus:border-secondary transition" required>
+                            </div>
+                            <div>
+                                <label for="time" class="block mb-2">Time</label>
+                                <select id="time" class="w-full px-4 py-3 bg-dark border border-gray-600 rounded focus:border-secondary transition">
+                                    <option value="18:00">6:00 PM</option>
+                                    <option value="18:30">6:30 PM</option>
+                                    <option value="19:00">7:00 PM</option>
+                                    <option value="19:30">7:30 PM</option>
+                                    <option value="20:00">8:00 PM</option>
+                                    <option value="20:30">8:30 PM</option>
+                                    <option value="21:00">9:00 PM</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="message" class="block mb-2">Special Requests</label>
+                            <textarea id="message" rows="4" class="w-full px-4 py-3 bg-dark border border-gray-600 rounded focus:border-secondary transition"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-secondary hover:bg-primary text-white font-medium py-3 px-6 rounded transition duration-300">
+                            Book Now
+                        </button>
+                    </form>
+                </div>
+                <div class="lg:w-1/2" data-aos="fade-left">
+                    <div class="bg-primary/10 p-8 rounded-lg h-full">
+                        <h3 class="text-2xl font-heading font-medium mb-6 text-secondary">Contact Information</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <i data-feather="map-pin" class="text-secondary mt-1 mr-4"></i>
+                                <div>
+                                    <h4 class="font-medium mb-1">Address</h4>
+                                    <p>15 Rue de Rivoli, 75004 Paris, France</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i data-feather="phone" class="text-secondary mt-1 mr-4"></i>
+                                <div>
+                                    <h4 class="font-medium mb-1">Phone</h4>
+                                    <p>+33 1 23 45 67 89</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i data-feather="mail" class="text-secondary mt-1 mr-4"></i>
+                                <div>
+                                    <h4 class="font-medium mb-1">Email</h4>
+                                    <p>reservations@bistroelegance.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i data-feather="clock" class="text-secondary mt-1 mr-4"></i>
+                                <div>
+                                    <h4 class="font-medium mb-1">Opening Hours</h4>
+                                    <p>Tuesday - Sunday: 6:00 PM - 11:00 PM</p>
+                                    <p>Closed on Mondays</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-8">
+                            <h4 class="font-medium mb-4">Follow Us</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="text-white hover:text-secondary transition">
+                                    <i data-feather="instagram"></i>
+                                </a>
+                                <a href="#" class="text-white hover:text-secondary transition">
+                                    <i data-feather="facebook"></i>
+                                </a>
+                                <a href="#" class="text-white hover:text-secondary transition">
+                                    <i data-feather="twitter"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark/90 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <a href="#" class="text-2xl font-heading font-bold text-secondary">Bistro Elegance</a>
+                    <p class="mt-2 text-sm">Fine dining experience since 2010</p>
+                </div>
+                <div class="flex flex-col items-center md:items-end">
+                    <div class="flex space-x-6 mb-4">
+                        <a href="#home" class="hover:text-secondary transition">Home</a>
+                        <a href="#about" class="hover:text-secondary transition">About</a>
+                        <a href="#menu" class="hover:text-secondary transition">Menu</a>
+                        <a href="#contact" class="hover:text-secondary transition">Contact</a>
+                    </div>
+                    <p class="text-sm">&copy; 2023 Bistro Elegance. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+
+        // Mobile menu toggle
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+            
+            // Change icon based on menu state
+            const icon = this.querySelector('i');
+            if (menu.classList.contains('hidden')) {
+                feather.replace();
+            } else {
+                icon.setAttribute('data-feather', 'x');
+                feather.replace();
+            }
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('mobile-menu').classList.add('hidden');
+                document.querySelector('#menu-toggle i').setAttribute('data-feather', 'menu');
+                feather.replace();
+            });
+        });
+
+        // Highlight active nav link on scroll
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('nav a');
+
+        window.addEventListener('scroll', function() {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (pageYOffset >= (sectionTop - 300)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('nav-active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('nav-active');
+                }
+            });
+        });
+
+        // Form submission
+        document.querySelector('.reservation-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Here you would typically send the form data to your server
+            // For demo purposes, we'll just show an alert
+            alert('Thank you for your reservation! We will contact you shortly to confirm.');
+            this.reset();
+        });
+
+        // Replace all icons
+        feather.replace();
+    </script>
+</body>
+</html>
+
